@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="titre-page">
+    Offres disponibles
+</h1>
+
+<div class="container">
+
+{% for offre in offres %}
+
+<div class="card">
+
+    <h2>{{ offre.titre }}</h2>
+
+    <h4>{{ offre.entreprise }}</h4>
+
+    <p><strong>Ville :</strong> {{ offre.ville }}</p>
+
+    <p>{{ offre.description }}</p>
+
+    <p>
+        <strong>Contact :</strong>
+        {{ offre.email_contact }}
+    </p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

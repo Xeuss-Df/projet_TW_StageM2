@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtualenv
+venv/
+.env
+
+# Django
+db.sqlite3
+
+# VS Code
+.vscode/
+
+# Linux
+*.swp
+
+# Django collected static
+staticfiles/
+
+# Migrations compilées
+*.pyc
