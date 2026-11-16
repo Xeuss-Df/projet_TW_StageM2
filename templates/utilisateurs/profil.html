@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>Mon Profil</h1>
+
+        <hr>
+
+        <p>
+            <strong>Nom d'utilisateur :</strong>
+            {{ user.username }}
+        </p>
+
+        <p>
+            <strong>Email :</strong>
+            {{ user.email }}
+        </p>
+
+        <p>
+            <strong>Rôle :</strong>
+            {{ profil.get_role_display }}
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

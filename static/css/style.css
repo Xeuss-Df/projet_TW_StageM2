@@ -85,3 +85,122 @@ nav a{
 .card h2{
     color:#2563eb;
 }
+
+/* ==========================
+AUTHENTIFICATION
+========================== */
+
+.auth-container {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 85vh;
+}
+
+.auth-card {
+
+    width: 500px;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.auth-card h1 {
+
+    text-align: center;
+
+    color: #1E3A8A;
+
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+
+    text-align: center;
+
+    color: #666;
+
+    margin-bottom: 30px;
+}
+
+.form-group {
+
+    margin-bottom: 20px;
+}
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+
+    outline: none;
+
+    border-color: #2563EB;
+}
+
+.btn-auth {
+
+    width: 100%;
+
+    padding: 14px;
+
+    background: #2563EB;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.btn-auth:hover {
+
+    background: #1E3A8A;
+}
+
+.error-message{
+
+    color:#dc2626;
+
+    background:#fee2e2;
+
+    padding:10px;
+
+    border-radius:8px;
+
+    margin-bottom:20px;
+
+    text-align:center;
+}

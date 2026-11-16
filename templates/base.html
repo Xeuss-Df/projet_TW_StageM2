@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage Master 2</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            StageMaster2
+        </div>
+
+    <nav>
+
+        <a href="/">Accueil</a>
+
+        <a href="/offres/">
+            Offres
+        </a>
+
+        {% if user.is_authenticated %}
+
+            {% if user.profilutilisateur.role == "partenaire" %}
+
+                <a href="#">
+                    Publier une offre
+                </a>
+
+            {% endif %}
+
+            <a href="/utilisateurs/profil/">
+                Mon profil
+            </a>
+
+            <a href="/utilisateurs/deconnexion/">
+                Déconnexion
+            </a>
+
+        {% else %}
+
+            <a href="/utilisateurs/connexion/">
+                Connexion
+            </a>
+
+            <a href="/utilisateurs/inscription/">
+                Inscription
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

@@ -1,38 +1,40 @@
 # StageMaster2
 
-Plateforme collaborative de partage d'offres de stage destinée aux étudiants de Master 2.
-
-## Objectif
-
-Centraliser les offres de stage partagées par :
-
-- les étudiants ;
-- les anciens diplômés ;
-- les entreprises ;
-- les responsables de formation.
+Plateforme collaborative de stages en Bioinformatique.
 
 ## Technologies
 
+- HTML
+- CSS
 - Python
 - Django
-- HTML5
-- CSS3
-- SQLite
 
-## Lancement
+## Fonctionnalités réalisées
 
-```bash
-python manage.py migrate
-python manage.py runserver
-```
+✅ Page d'accueil
 
-## Version actuelle
+✅ Liste des offres
 
-V0.1
+✅ Inscription
 
-### Fonctionnalités
+✅ Connexion
 
-- Page d'accueil
-- Liste des offres
-- Administration Django
-- Modèle Offre
+✅ Déconnexion
+
+✅ Gestion des rôles
+
+✅ Profil utilisateur
+
+## Structure du projet
+
+templates/
+    Front-End HTML
+
+static/css/
+    Feuilles de style
+
+offres/
+    Gestion des offres
+
+utilisateurs/
+    Gestion des comptes
