@@ -2,11 +2,19 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.accueil, name='accueil'),
 
+    # Liste des offres
     path(
-        'offres/',
+        '',
         views.liste_offres,
         name='liste_offres'
     ),
+
+    # Création d'une offre
+    path(
+        'ajouter/',
+        views.ajouter_offre,
+        name='ajouter_offre'
+    ),
+
 ]

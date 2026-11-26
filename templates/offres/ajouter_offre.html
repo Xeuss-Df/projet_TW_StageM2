@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Déposer une offre — StageMaster2{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-intro">
+        <span class="eyebrow eyebrow-dark">Espace partenaire</span>
+        <h1>Partagez une opportunité.</h1>
+        <p>Votre offre sera examinée par l’équipe avant sa publication sur la plateforme.</p>
+        <div class="submission-note"><span aria-hidden="true">✓</span><span>Publication après validation<br><small>Vous pourrez suivre le statut depuis votre espace.</small></span></div>
+    </div>
+    <div class="form-card">
+        <h2>Informations sur le stage</h2>
+        <p class="form-card-intro">Les champs marqués d’un astérisque sont obligatoires.</p>
+        {% if formulaire.errors %}
+            <div class="form-errors" role="alert">Certains champs sont à corriger. Vérifiez les informations ci-dessous.</div>
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-field">
+                <label for="{{ formulaire.titre.id_for_label }}">Intitulé du stage <span>*</span></label>
+                {{ formulaire.titre }}
+                {{ formulaire.titre.errors }}
+            </div>
+            <div class="form-field">
+                <label for="{{ formulaire.entreprise.id_for_label }}">Entreprise ou laboratoire <span>*</span></label>
+                {{ formulaire.entreprise }}
+                {{ formulaire.entreprise.errors }}
+            </div>
+            <div class="form-field">
+                <label for="{{ formulaire.ville.id_for_label }}">Ville <span>*</span></label>
+                {{ formulaire.ville }}
+                {{ formulaire.ville.errors }}
+            </div>
+            <div class="form-field">
+                <label for="{{ formulaire.description.id_for_label }}">Description du stage <span>*</span></label>
+                {{ formulaire.description }}
+                {{ formulaire.description.errors }}
+            </div>
+            <div class="form-field">
+                <label for="{{ formulaire.email_contact.id_for_label }}">Email de contact <span>*</span></label>
+                {{ formulaire.email_contact }}
+                {{ formulaire.email_contact.errors }}
+            </div>
+            <button class="button button-primary button-full" type="submit">Soumettre à validation <span aria-hidden="true">→</span></button>
+        </form>
+    </div>
+</section>
+{% endblock %}

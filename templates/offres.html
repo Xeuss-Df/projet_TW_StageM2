@@ -1,34 +1,81 @@
 {% extends 'base.html' %}
 
+{% block title %}Explorer les offres — StageMaster2{% endblock %}
+
 {% block content %}
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Votre prochaine opportunité</span>
+        <h1>Explorez les offres de stage</h1>
+        <p>Des opportunités en bioinformatique, réunies depuis notre communauté et des sources spécialisées.</p>
+        <div class="page-hero-meta"><span>{{ offres|length }} offre{{ offres|length|pluralize }} disponible{{ offres|length|pluralize }}</span><span class="meta-dot"></span><span>Mise à jour régulièrement</span></div>
+    </div>
+</section>
+<section class="listing-section">
+    <form class="filter-panel" method="get" action="{% url 'liste_offres' %}">
+        <div class="filter-search">
+            <label for="q">Mot-clé</label>
+            <div class="input-with-icon">
+                <span aria-hidden="true">⌕</span>
+                <input id="q" type="search" name="q" value="{{ recherche }}" placeholder="Intitulé, entreprise, compétence…">
+            </div>
+        </div>
+        <div class="filter-field">
+            <label for="ville">Ville</label>
+            <input id="ville" type="text" name="ville" value="{{ ville }}" placeholder="Toutes les villes">
+        </div>
+        <div class="filter-field">
+            <label for="source">Source</label>
+            <select id="source" name="source">
+                <option value="">Toutes les sources</option>
+                {% for source in sources %}
+                    <option value="{{ source }}" {% if source_selectionnee == source %}selected{% endif %}>{{ source }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="button button-primary filter-submit" type="submit">Rechercher <span aria-hidden="true">→</span></button>
+    </form>
 
-<h1 class="titre-page">
-    Offres disponibles
-</h1>
+    {% if recherche or ville or source_selectionnee %}
+        <div class="results-summary">
+            <span>Résultats de votre recherche</span>
+            <a href="{% url 'liste_offres' %}">Effacer les filtres <span aria-hidden="true">×</span></a>
+        </div>
+    {% endif %}
 
-<div class="container">
-
-{% for offre in offres %}
-
-<div class="card">
-
-    <h2>{{ offre.titre }}</h2>
-
-    <h4>{{ offre.entreprise }}</h4>
-
-    <p><strong>Ville :</strong> {{ offre.ville }}</p>
-
-    <p>{{ offre.description }}</p>
-
-    <p>
-        <strong>Contact :</strong>
-        {{ offre.email_contact }}
-    </p>
-
-</div>
-
-{% endfor %}
-
-</div>
-
+    <div class="offer-grid listing-grid">
+        {% for offre in offres %}
+            <article class="offer-card">
+                <div class="offer-card-top">
+                    <span class="source-tag">{{ offre.source }}</span>
+                    <span class="offer-date">{{ offre.date_publication|date:"d/m/Y" }}</span>
+                </div>
+                <h2>{{ offre.titre }}</h2>
+                <p class="offer-company">{{ offre.entreprise }}</p>
+                <p class="offer-location"><span aria-hidden="true">⌖</span> {{ offre.ville }}</p>
+                <p class="offer-description">{{ offre.description|truncatewords:32 }}</p>
+                <div class="offer-card-bottom">
+                    <a class="contact-link" href="mailto:{{ offre.email_contact }}">Contacter <span aria-hidden="true">↗</span></a>
+                    {% if offre.lien_source %}
+                        <a class="source-link" href="{{ offre.lien_source }}" target="_blank" rel="noopener noreferrer">Source originale <span aria-hidden="true">↗</span></a>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-state empty-state-wide">
+                <span class="empty-icon" aria-hidden="true">⌕</span>
+                {% if recherche or ville or source_selectionnee %}
+                    <h2>Aucune offre ne correspond à votre recherche</h2>
+                    <p>Essayez d’autres mots-clés ou retirez certains filtres. Les offres externes sont ajoutées avec un lien vers leur source d’origine.</p>
+                {% else %}
+                    <h2>Les offres validées apparaîtront ici</h2>
+                    <p>Les offres des partenaires et celles repérées auprès de sources spécialisées seront visibles après validation.</p>
+                {% endif %}
+                {% if recherche or ville or source_selectionnee %}
+                    <a class="button button-secondary" href="{% url 'liste_offres' %}">Réinitialiser la recherche</a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
 {% endblock %}

@@ -17,10 +17,32 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+from offres import views
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
 
-    path('', include('offres.urls')),
+    path(
+        'admin/',
+        admin.site.urls
+    ),
 
-    path('utilisateurs/', include('utilisateurs.urls')),
+    # Accueil
+    path(
+        '',
+        views.accueil,
+        name='accueil'
+    ),
+
+    # Module offres
+    path(
+        'offres/',
+        include('offres.urls')
+    ),
+
+    # Module utilisateurs
+    path(
+        'utilisateurs/',
+        include('utilisateurs.urls')
+    ),
+
 ]

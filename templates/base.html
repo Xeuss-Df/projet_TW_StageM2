@@ -3,65 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stage Master 2</title>
-
     {% load static %}
-
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="description" content="StageMaster2 centralise les offres de stage en bioinformatique pour les étudiants de Master 2.">
+    <meta name="theme-color" content="#102a43">
+    <title>{% block title %}StageMaster2 — stages en bioinformatique{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
 </head>
 <body>
-
-    <header>
-        <div class="logo">
-            StageMaster2
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="{% url 'accueil' %}" aria-label="StageMaster2, accueil">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span>StageMaster<span class="brand-accent">2</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Navigation principale">
+                <a href="{% url 'accueil' %}">Accueil</a>
+                <a href="{% url 'liste_offres' %}">Explorer les offres</a>
+                {% if user.is_authenticated %}
+                    {% if user.profilutilisateur.role == "partenaire" %}
+                        <a href="{% url 'ajouter_offre' %}">Déposer une offre</a>
+                    {% endif %}
+                    <a href="{% url 'profil' %}">Mon espace</a>
+                    <a class="nav-cta nav-cta-light" href="{% url 'deconnexion' %}">Déconnexion</a>
+                {% else %}
+                    <a href="{% url 'connexion' %}">Connexion</a>
+                    <a class="nav-cta" href="{% url 'inscription' %}">Créer un compte</a>
+                {% endif %}
+            </nav>
         </div>
-
-    <nav>
-
-        <a href="/">Accueil</a>
-
-        <a href="/offres/">
-            Offres
-        </a>
-
-        {% if user.is_authenticated %}
-
-            {% if user.profilutilisateur.role == "partenaire" %}
-
-                <a href="#">
-                    Publier une offre
-                </a>
-
-            {% endif %}
-
-            <a href="/utilisateurs/profil/">
-                Mon profil
-            </a>
-
-            <a href="/utilisateurs/deconnexion/">
-                Déconnexion
-            </a>
-
-        {% else %}
-
-            <a href="/utilisateurs/connexion/">
-                Connexion
-            </a>
-
-            <a href="/utilisateurs/inscription/">
-                Inscription
-            </a>
-
-        {% endif %}
-
-    </nav>
-
     </header>
 
-    <main>
+    <main id="contenu">
         {% block content %}
         {% endblock %}
     </main>
-
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a class="brand brand-footer" href="{% url 'accueil' %}">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span>StageMaster<span class="brand-accent">2</span></span>
+            </a>
+            <p>Les opportunités de stage en bioinformatique, réunies au même endroit.</p>
+            <a href="{% url 'liste_offres' %}">Parcourir les offres <span aria-hidden="true">→</span></a>
+        </div>
+    </footer>
 </body>
 </html>

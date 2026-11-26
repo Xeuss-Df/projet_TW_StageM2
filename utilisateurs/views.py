@@ -107,10 +107,19 @@ def profil(request):
         }
     )
 
+    offres = []
+    if profil.role == ProfilUtilisateur.PARTENAIRE:
+        from offres.models import Offre
+
+        offres = Offre.objects.filter(
+            auteur=request.user
+        ).order_by("-date_publication")
+
     return render(
         request,
         "utilisateurs/profil.html",
         {
-            "profil": profil
+            "profil": profil,
+            "offres": offres,
         }
     )
