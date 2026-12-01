@@ -1,4 +1,5 @@
 from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.urls import reverse
 
@@ -14,6 +15,7 @@ class ListeOffresTests(TestCase):
             ville="Paris",
             description="Analyse de données génomiques",
             email_contact="contact@example.com",
+            origine=Offre.EXTERNE,
             source="SFBI",
             lien_source="https://example.com/offre",
             statut=Offre.VALIDEE,
@@ -32,6 +34,7 @@ class ListeOffresTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Stage génomique")
+        self.assertContains(response, "Offre externe")
         self.assertContains(response, "SFBI")
         self.assertContains(response, "https://example.com/offre")
         self.assertNotContains(response, "Offre en attente")
@@ -45,6 +48,22 @@ class ListeOffresTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Stage génomique")
         self.assertNotContains(response, "Offre en attente")
+
+    def test_external_offer_requires_original_link(self):
+        offre = Offre(
+            titre="Stage externe",
+            entreprise="Institut E",
+            ville="Lyon",
+            description="Analyse de données",
+            email_contact="contact@example.com",
+            origine=Offre.EXTERNE,
+            source="SFBI",
+        )
+
+        with self.assertRaises(ValidationError) as error:
+            offre.full_clean()
+
+        self.assertIn("lien_source", error.exception.message_dict)
 
 
 class SoumissionOffreTests(TestCase):
@@ -108,3 +127,75 @@ class SoumissionOffreTests(TestCase):
 
         self.assertContains(response, "Stage en attente")
         self.assertContains(response, "En attente")
+
+
+class AdministrationOffresTests(TestCase):
+    def setUp(self):
+        self.administrateur = User.objects.create_superuser(
+            username="admin",
+            email="admin@example.com",
+            password="test-password-123",
+        )
+        self.client.force_login(self.administrateur)
+        self.url_ajout = reverse("admin:offres_offre_add")
+
+    def donnees_offre_externe(self, **modifications):
+        donnees = {
+            "titre": "Stage SFBI",
+            "entreprise": "Institut F",
+            "ville": "Toulouse",
+            "description": "Analyse bioinformatique",
+            "email_contact": "contact@example.com",
+            "origine": Offre.EXTERNE,
+            "source": "SFBI",
+            "lien_source": "https://www.sfbi.fr/emplois/offres-en-cours",
+            "statut": Offre.EN_ATTENTE,
+        }
+        donnees.update(modifications)
+        return donnees
+
+    def test_external_offer_without_source_link_is_rejected(self):
+        response = self.client.post(
+            self.url_ajout,
+            self.donnees_offre_externe(lien_source=""),
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Offre.objects.count(), 0)
+        self.assertContains(response, "obligatoire pour une offre externe")
+
+    def test_external_offer_is_added_pending_review(self):
+        response = self.client.post(
+            self.url_ajout,
+            self.donnees_offre_externe(),
+        )
+
+        offre = Offre.objects.get(titre="Stage SFBI")
+        self.assertRedirects(response, reverse("admin:offres_offre_changelist"))
+        self.assertEqual(offre.statut, Offre.EN_ATTENTE)
+        self.assertEqual(offre.origine, Offre.EXTERNE)
+        self.assertEqual(offre.source, "SFBI")
+
+    def test_admin_can_validate_pending_offer_from_list(self):
+        offre = Offre.objects.create(
+            titre="Stage à valider",
+            entreprise="Institut G",
+            ville="Nice",
+            description="Analyse bioinformatique",
+            email_contact="contact@example.com",
+            origine=Offre.EXTERNE,
+            source="SFBI",
+            lien_source="https://www.sfbi.fr/emplois/offres-en-cours",
+        )
+
+        response = self.client.post(
+            reverse("admin:offres_offre_changelist"),
+            {
+                "action": "valider_offres_selectionnees",
+                "_selected_action": [offre.pk],
+            },
+        )
+
+        offre.refresh_from_db()
+        self.assertRedirects(response, reverse("admin:offres_offre_changelist"))
+        self.assertEqual(offre.statut, Offre.VALIDEE)

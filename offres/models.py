@@ -1,8 +1,7 @@
-from django.db import models
-
-# Create your models here.
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.contrib.auth.models import User
+
 
 class Offre(models.Model):
     """
@@ -13,10 +12,18 @@ class Offre(models.Model):
     VALIDEE = "validee"
     REFUSEE = "refusee"
 
+    PARTENAIRE = "partenaire"
+    EXTERNE = "externe"
+
     STATUTS = [
         (EN_ATTENTE, "En attente"),
         (VALIDEE, "Validée"),
         (REFUSEE, "Refusée"),
+    ]
+
+    ORIGINES = [
+        (PARTENAIRE, "Offre partenaire"),
+        (EXTERNE, "Offre externe"),
     ]
 
     auteur = models.ForeignKey(
@@ -24,6 +31,12 @@ class Offre(models.Model):
         on_delete=models.CASCADE,
         null=True,
         blank=True
+    )
+
+    origine = models.CharField(
+        max_length=20,
+        choices=ORIGINES,
+        default=PARTENAIRE,
     )
 
     titre = models.CharField(max_length=200)
@@ -54,6 +67,13 @@ class Offre(models.Model):
     date_publication = models.DateTimeField(
         auto_now_add=True
     )
+
+    def clean(self):
+        super().clean()
+        if self.origine == self.EXTERNE and not self.lien_source:
+            raise ValidationError({
+                "lien_source": "Le lien de l'annonce d'origine est obligatoire pour une offre externe."
+            })
 
     def __str__(self):
         return self.titre

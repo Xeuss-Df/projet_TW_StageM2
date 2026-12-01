@@ -1,0 +1,303 @@
+/* Compte utilisateur : formulaires, profil et suivi des offres. */
+
+/* Gabarit commun aux formulaires de connexion, inscription et dépôt. */
+.form-page {
+    display: grid;
+    width: min(1080px, calc(100% - 48px));
+    min-height: 680px;
+    align-items: center;
+    margin: 0 auto;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(40px, 8vw, 105px);
+    padding: 60px 0;
+}
+
+.form-page-auth {
+    grid-template-columns: 0.9fr 1fr;
+}
+
+.form-intro {
+    padding: 18px 0;
+}
+
+.form-intro h1 {
+    margin: 14px 0;
+    font-size: clamp(34px, 4vw, 46px);
+    font-weight: 730;
+    letter-spacing: -1.8px;
+    line-height: 1.12;
+}
+
+.form-intro > p {
+    max-width: 400px;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+.submission-note {
+    display: grid;
+    gap: 4px;
+    padding-left: 14px;
+    border-left: 2px solid var(--blue);
+    margin-top: 32px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.submission-note small {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 450;
+}
+
+/* Champs, validation et messages d'erreur des formulaires. */
+.form-card {
+    padding: clamp(25px, 4vw, 38px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.form-card h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 720;
+    letter-spacing: -0.6px;
+}
+
+.form-card-intro {
+    margin: 5px 0 24px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.form-field {
+    margin-bottom: 17px;
+}
+
+.form-field label span {
+    color: #c04c4c;
+}
+
+.form-field textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.form-field ul.errorlist {
+    margin: 5px 0 0;
+    padding: 0;
+    color: #a13737;
+    font-size: 11px;
+    list-style: none;
+}
+
+.form-errors {
+    margin: 0 0 17px;
+    padding: 11px 13px;
+    border: 1px solid #f1caca;
+    border-radius: 8px;
+    background: #fff3f2;
+    color: #9c3939;
+    font-size: 12px;
+}
+
+.form-switch {
+    margin: 20px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+.form-switch a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Carte de compte et liste de suivi visibles dans le profil. */
+.profile-page {
+    min-height: 650px;
+    padding-top: 58px;
+    padding-bottom: 75px;
+}
+
+.profile-heading {
+    margin-bottom: 24px;
+}
+
+.profile-heading h1 {
+    margin: 9px 0 4px;
+    font-size: 34px;
+    letter-spacing: -1.2px;
+}
+
+.profile-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 42px;
+    padding: 23px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.profile-avatar {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.profile-details {
+    min-width: 0;
+}
+
+.profile-label {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: capitalize;
+}
+
+.profile-details h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.profile-details p {
+    margin: 1px 0 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.profile-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    padding: 6px 10px;
+    border-radius: 99px;
+    background: #eaf5ef;
+    color: #27644b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.profile-status span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #55a477;
+}
+
+.profile-section-heading {
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.profile-section-heading h2 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.profile-offers {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+}
+
+.profile-offers > .empty-state {
+    border: 0;
+    border-radius: 0;
+}
+
+.profile-offer-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.profile-offer-row:last-child {
+    border-bottom: 0;
+}
+
+.profile-offer-row h3 {
+    margin: 0;
+    font-size: 13px;
+}
+
+.profile-offer-row p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.profile-offer-row time {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.status-badge {
+    padding: 5px 9px;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-en_attente {
+    background: #fff5dc;
+    color: #8b6718;
+}
+
+.status-validee {
+    background: #e7f5eb;
+    color: #287047;
+}
+
+.status-refusee {
+    background: #fff0ef;
+    color: #a33e3e;
+}
+
+.profile-callout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 25px;
+    border-radius: var(--radius);
+    background: #eaf3f8;
+}
+
+.profile-callout h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+}
+
+.profile-callout p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+}

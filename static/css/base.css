@@ -1,0 +1,146 @@
+/* Fondations visuelles : variables, reset, typographie et navigation commune. */
+
+/* Palette et valeurs réutilisées dans toutes les feuilles de style. */
+:root {
+    color-scheme: light;
+    --ink: #102a43;
+    --ink-soft: #486581;
+    --navy: #102a43;
+    --blue: #1769aa;
+    --blue-dark: #12568d;
+    --blue-light: #e8f2fa;
+    --mint: #c9f2df;
+    --paper: #f5f8fa;
+    --white: #ffffff;
+    --line: #e2e8ee;
+    --muted: #718096;
+    --shadow: 0 16px 40px rgba(16, 42, 67, 0.08);
+    --radius: 16px;
+}
+
+/* Règles globales : dimensions prévisibles, typographie et focus clavier visible. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #78b9e8;
+    outline-offset: 3px;
+}
+
+/* Barre de navigation commune, rendue dans templates/base.html. */
+.site-header {
+    position: relative;
+    z-index: 2;
+    background: var(--navy);
+    color: var(--white);
+}
+
+.header-inner,
+.footer-inner {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.header-inner {
+    display: flex;
+    min-height: 80px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--mint);
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.brand-accent {
+    color: #a7e8cb;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+}
+
+.main-nav a {
+    color: #d7e3ed;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.main-nav a:hover {
+    color: var(--white);
+}
+
+.main-nav .nav-cta {
+    padding: 10px 16px;
+    border-radius: 9px;
+    background: var(--mint);
+    color: var(--navy);
+}
+
+.main-nav .nav-cta:hover {
+    background: #e0f8ec;
+    color: var(--navy);
+}
+
+.main-nav .nav-cta-light {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: var(--white);
+}

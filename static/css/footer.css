@@ -1,0 +1,39 @@
+/* Pied de page partagé par toutes les pages. */
+
+/* Le HTML correspondant se trouve à la fin de templates/base.html. */
+.site-footer {
+    background: var(--navy);
+    color: #d1dfe8;
+}
+
+.footer-inner {
+    display: flex;
+    min-height: 105px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+}
+
+.brand-footer {
+    font-size: 15px;
+}
+
+.brand-footer .brand-mark {
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.footer-inner p {
+    margin: 0;
+    color: #aebfcb;
+    font-size: 11px;
+}
+
+.footer-inner > a:last-child {
+    color: #c4e6d3;
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+}

@@ -4,48 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% load static %}
+
+    <!-- Métadonnées communes : chaque page peut remplacer le titre par son propre titre. -->
     <meta name="description" content="StageMaster2 centralise les offres de stage en bioinformatique pour les étudiants de Master 2.">
     <meta name="theme-color" content="#102a43">
     <title>{% block title %}StageMaster2 — stages en bioinformatique{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+
+    <!-- Les feuilles sont chargées dans l'ordre : bases, pages, composants du compte, puis responsive. -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/offers.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/forms-profile.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=4">
 </head>
 <body>
-    <header class="site-header">
-        <div class="header-inner">
-            <a class="brand" href="{% url 'accueil' %}" aria-label="StageMaster2, accueil">
-                <span class="brand-mark" aria-hidden="true">S</span>
-                <span>StageMaster<span class="brand-accent">2</span></span>
-            </a>
-            <nav class="main-nav" aria-label="Navigation principale">
-                <a href="{% url 'accueil' %}">Accueil</a>
-                <a href="{% url 'liste_offres' %}">Explorer les offres</a>
-                {% if user.is_authenticated %}
-                    {% if user.profilutilisateur.role == "partenaire" %}
-                        <a href="{% url 'ajouter_offre' %}">Déposer une offre</a>
-                    {% endif %}
-                    <a href="{% url 'profil' %}">Mon espace</a>
-                    <a class="nav-cta nav-cta-light" href="{% url 'deconnexion' %}">Déconnexion</a>
-                {% else %}
-                    <a href="{% url 'connexion' %}">Connexion</a>
-                    <a class="nav-cta" href="{% url 'inscription' %}">Créer un compte</a>
-                {% endif %}
-            </nav>
-        </div>
-    </header>
+    <!-- Composant partagé : liens adaptés à l'état de connexion et au rôle. -->
+    {% include "includes/site_header.html" %}
 
+    <!-- Le contenu spécifique à chaque page est injecté dans ce bloc. -->
     <main id="contenu">
         {% block content %}
         {% endblock %}
     </main>
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <a class="brand brand-footer" href="{% url 'accueil' %}">
-                <span class="brand-mark" aria-hidden="true">S</span>
-                <span>StageMaster<span class="brand-accent">2</span></span>
-            </a>
-            <p>Les opportunités de stage en bioinformatique, réunies au même endroit.</p>
-            <a href="{% url 'liste_offres' %}">Parcourir les offres <span aria-hidden="true">→</span></a>
-        </div>
-    </footer>
+
+    <!-- Pied de page partagé entre toutes les pages. -->
+    {% include "includes/site_footer.html" %}
 </body>
 </html>

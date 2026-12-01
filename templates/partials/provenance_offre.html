@@ -1,0 +1,9 @@
+{# Petit composant partagé par les cartes d'offres de l'accueil et du catalogue. #}
+<div class="offer-card-top">
+    <span class="source-tag">
+        {{ offre.get_origine_display }} · {{ offre.source }}
+    </span>
+    <time class="offer-date" datetime="{{ offre.date_publication|date:'c' }}">
+        {{ offre.date_publication|date:"d/m/Y" }}
+    </time>
+</div>

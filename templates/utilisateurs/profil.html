@@ -3,6 +3,7 @@
 {% block title %}Mon espace — StageMaster2{% endblock %}
 
 {% block content %}
+<!-- Résumé du compte ; les détails dépendent du rôle stocké dans le profil. -->
 <section class="profile-page">
     <div class="profile-heading">
         <span class="eyebrow eyebrow-dark">Mon espace</span>
@@ -16,26 +17,37 @@
             <h2>{{ user.username }}</h2>
             <p>{{ user.email|default:"Aucune adresse email renseignée" }}</p>
         </div>
-        <span class="profile-status"><span></span> Compte actif</span>
+        <span class="profile-status">
+            <span></span>
+            Compte actif
+        </span>
     </div>
+
+    <!-- Les partenaires voient leur historique de soumission et le statut de modération. -->
     {% if profil.role == "partenaire" %}
         <div class="profile-section-heading">
             <div>
                 <h2>Mes offres déposées</h2>
                 <p>Suivez leur statut de validation.</p>
             </div>
-            <a class="button button-primary" href="{% url 'ajouter_offre' %}">Déposer une offre <span aria-hidden="true">+</span></a>
+            <a class="button button-primary" href="{% url 'ajouter_offre' %}">
+                Déposer une offre <span aria-hidden="true">+</span>
+            </a>
         </div>
         <div class="profile-offers">
             {% for offre in offres %}
                 <article class="profile-offer-row">
-                    <div><h3>{{ offre.titre }}</h3><p>{{ offre.entreprise }} · {{ offre.ville }}</p></div>
-                    <span class="status-badge status-{{ offre.statut }}">{{ offre.get_statut_display }}</span>
+                    <div>
+                        <h3>{{ offre.titre }}</h3>
+                        <p>{{ offre.entreprise }} · {{ offre.ville }}</p>
+                    </div>
+                    <span class="status-badge status-{{ offre.statut }}">
+                        {{ offre.get_statut_display }}
+                    </span>
                     <time datetime="{{ offre.date_publication|date:'c' }}">{{ offre.date_publication|date:"d/m/Y" }}</time>
                 </article>
             {% empty %}
                 <div class="empty-state">
-                    <span class="empty-icon" aria-hidden="true">✦</span>
                     <h3>Aucune offre déposée pour le moment</h3>
                     <p>Votre première offre apparaîtra ici après sa soumission.</p>
                     <a class="text-link" href="{% url 'ajouter_offre' %}">Déposer une offre <span aria-hidden="true">→</span></a>
@@ -43,9 +55,15 @@
             {% endfor %}
         </div>
     {% else %}
+        <!-- Les étudiants sont dirigés vers le catalogue public des offres validées. -->
         <div class="profile-callout">
-            <div><h2>À la recherche d’un stage ?</h2><p>Parcourez les offres de partenaires et les opportunités issues de sources spécialisées.</p></div>
-            <a class="button button-primary" href="{% url 'liste_offres' %}">Explorer les offres <span aria-hidden="true">→</span></a>
+            <div>
+                <h2>À la recherche d’un stage ?</h2>
+                <p>Parcourez les offres de partenaires et les opportunités issues de sources spécialisées.</p>
+            </div>
+            <a class="button button-primary" href="{% url 'liste_offres' %}">
+                Explorer les offres <span aria-hidden="true">→</span>
+            </a>
         </div>
     {% endif %}
 </section>

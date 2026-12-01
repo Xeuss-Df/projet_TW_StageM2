@@ -3,21 +3,30 @@
 {% block title %}Créer un compte — StageMaster2{% endblock %}
 
 {% block content %}
+<!-- Même gabarit visuel que la connexion pour garder une expérience cohérente. -->
 <section class="form-page form-page-auth">
     <div class="form-intro">
         <span class="eyebrow eyebrow-dark">Bienvenue dans la communauté</span>
         <h1>Votre prochain stage commence ici.</h1>
         <p>Créez votre espace pour explorer les offres ou partager des opportunités avec les étudiants.</p>
-        <div class="submission-note"><span aria-hidden="true">✦</span><span>Une plateforme dédiée<br><small>Aux talents et partenaires de la bioinformatique.</small></span></div>
+        <div class="submission-note">
+            <strong>Une plateforme dédiée</strong>
+            <small>Aux talents et partenaires de la bioinformatique.</small>
+        </div>
     </div>
     <div class="form-card">
         <h2>Créer un compte</h2>
         <p class="form-card-intro">Rejoignez StageMaster2 en quelques instants.</p>
+
+        <!-- Les erreurs globales sont résumées ici ; chaque champ affiche aussi ses erreurs. -->
         {% if formulaire.errors %}
-            <div class="form-errors" role="alert">Vérifiez les champs signalés ci-dessous.</div>
+            <div class="form-errors" role="alert">
+                Vérifiez les champs signalés ci-dessous.
+            </div>
         {% endif %}
         <form method="post">
             {% csrf_token %}
+            <!-- Les widgets et leurs valeurs proviennent du formulaire Django. -->
             <div class="form-field">
                 <label for="{{ formulaire.username.id_for_label }}">Nom d'utilisateur</label>
                 {{ formulaire.username }}
@@ -45,7 +54,10 @@
             </div>
             <button class="button button-primary button-full" type="submit">Créer mon compte <span aria-hidden="true">→</span></button>
         </form>
-        <p class="form-switch">Vous avez déjà un compte ? <a href="{% url 'connexion' %}">Connectez-vous</a></p>
+        <p class="form-switch">
+            Vous avez déjà un compte ?
+            <a href="{% url 'connexion' %}">Connectez-vous</a>
+        </p>
     </div>
 </section>
 {% endblock %}

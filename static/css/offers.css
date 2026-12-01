@@ -1,0 +1,145 @@
+/* Catalogue : en-tête de page, filtres, cartes et états vides. */
+
+/* Introduction visuelle au catalogue. */
+.page-hero {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.page-hero-inner {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 54px 0 50px;
+}
+
+.page-hero h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(32px, 4vw, 42px);
+    font-weight: 720;
+    letter-spacing: -1.6px;
+    line-height: 1.15;
+}
+
+.page-hero p {
+    max-width: 620px;
+    margin: 0;
+    color: #d0e0e9;
+    font-size: 14px;
+}
+
+.page-hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    color: #b8d4e1;
+    font-size: 11px;
+}
+
+.meta-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #a7e8cb;
+}
+
+.listing-section {
+    padding-top: 28px;
+    padding-bottom: 78px;
+}
+
+/* Formulaire de recherche : grille sur grand écran, empilée sur mobile. */
+.filter-panel {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.7fr) minmax(140px, 0.8fr) minmax(155px, 0.9fr) auto;
+    align-items: end;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: 0 8px 25px rgba(16, 42, 67, 0.035);
+}
+
+.filter-panel label,
+.form-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon > span {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    color: #8093a3;
+    font-size: 19px;
+    line-height: 1;
+    transform: translateY(-54%);
+}
+
+.filter-panel input,
+.filter-panel select,
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #dce4ea;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.input-with-icon input {
+    padding-left: 38px;
+}
+
+.filter-panel input::placeholder,
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color: #99a7b3;
+}
+
+.filter-panel input:focus,
+.filter-panel select:focus,
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: #75acd0;
+    outline: 3px solid rgba(117, 172, 208, 0.17);
+}
+
+.filter-submit {
+    min-height: 44px;
+    padding-right: 16px;
+    padding-left: 16px;
+}
+
+.results-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.results-summary a {
+    color: var(--blue);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.listing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}

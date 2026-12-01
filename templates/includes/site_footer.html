@@ -1,0 +1,15 @@
+{# Pied de page partagé : liens et présentation générale du site. #}
+<footer class="site-footer">
+    <div class="footer-inner">
+        <a class="brand brand-footer" href="{% url 'accueil' %}">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span>StageMaster<span class="brand-accent">2</span></span>
+        </a>
+
+        <p>Les opportunités de stage en bioinformatique, réunies au même endroit.</p>
+
+        <a href="{% url 'liste_offres' %}">
+            Parcourir les offres <span aria-hidden="true">→</span>
+        </a>
+    </div>
+</footer>

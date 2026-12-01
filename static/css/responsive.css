@@ -1,0 +1,314 @@
+/* Adaptation des mises en page aux écrans tablette et mobile. */
+
+/* Tablette : réduire les colonnes et permettre à la navigation de revenir à la ligne. */
+@media (max-width: 900px) {
+    .header-inner,
+    .hero-inner,
+    .stats-inner,
+    .section,
+    .listing-section,
+    .profile-page,
+    .partner-banner,
+    .page-hero-inner {
+        width: min(100% - 36px, 720px);
+    }
+
+    .header-inner {
+        min-height: 72px;
+        flex-wrap: wrap;
+        gap: 13px 22px;
+        padding: 13px 0;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .hero-inner {
+        min-height: 430px;
+        grid-template-columns: 1.1fr 0.8fr;
+        gap: 15px;
+    }
+
+    .hero-aside {
+        width: min(100%, 320px);
+    }
+
+    .offer-grid,
+    .listing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-panel {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filter-search {
+        grid-column: 1 / -1;
+    }
+
+    .filter-submit {
+        grid-column: 1 / -1;
+    }
+
+    .form-page,
+    .form-page-auth {
+        width: min(100% - 36px, 720px);
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 28px;
+    }
+}
+
+/* Mobile : une seule colonne, commandes plus faciles à toucher. */
+@media (max-width: 640px) {
+    .header-inner,
+    .hero-inner,
+    .stats-inner,
+    .section,
+    .listing-section,
+    .profile-page,
+    .partner-banner,
+    .page-hero-inner {
+        width: calc(100% - 36px);
+    }
+
+    .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .main-nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 11px 16px;
+    }
+
+    .main-nav a {
+        font-size: 11px;
+    }
+
+    .main-nav .nav-cta {
+        padding: 7px 10px;
+    }
+
+    .hero-inner {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding: 54px 0 38px;
+    }
+
+    .hero h1 {
+        max-width: 520px;
+        font-size: clamp(38px, 11vw, 52px);
+        letter-spacing: -1.8px;
+    }
+
+    .hero-copy > p {
+        font-size: 14px;
+    }
+
+    .hero-aside {
+        width: 100%;
+        justify-self: stretch;
+        margin-top: 8px;
+        padding: 18px 20px;
+    }
+
+    .hero-topics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 18px;
+    }
+
+    .stats-inner {
+        min-height: 0;
+        flex-wrap: wrap;
+        gap: 17px;
+        padding: 20px 0;
+    }
+
+    .stat-item {
+        flex: 1 1 38%;
+        gap: 8px;
+    }
+
+    .stat-item strong {
+        font-size: 22px;
+    }
+
+    .stat-item > span:last-child {
+        font-size: 10px;
+    }
+
+    .stat-divider {
+        display: none;
+    }
+
+    .stat-message {
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+
+    .recent-section {
+        padding-top: 54px;
+        padding-bottom: 56px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .offer-grid,
+    .listing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-card {
+        padding: 20px;
+    }
+
+    .partner-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 56px;
+        padding: 25px;
+    }
+
+    .partner-banner h2 {
+        font-size: 20px;
+    }
+
+    .page-hero-inner {
+        padding: 42px 0 38px;
+    }
+
+    .page-hero h1 {
+        font-size: 32px;
+    }
+
+    .page-hero-meta {
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+
+    .filter-panel {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .filter-search,
+    .filter-submit {
+        grid-column: auto;
+    }
+
+    .filter-submit {
+        width: 100%;
+    }
+
+    .form-page,
+    .form-page-auth {
+        width: calc(100% - 36px);
+        min-height: 0;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 43px 0 55px;
+    }
+
+    .form-intro {
+        padding: 0;
+    }
+
+    .form-intro h1 {
+        max-width: 450px;
+        font-size: 36px;
+    }
+
+    .submission-note {
+        display: none;
+    }
+
+    .form-card {
+        padding: 24px 20px;
+    }
+
+    .profile-page {
+        min-height: 0;
+        padding-top: 42px;
+        padding-bottom: 55px;
+    }
+
+    .profile-heading h1 {
+        font-size: 29px;
+    }
+
+    .profile-card {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .profile-avatar {
+        width: 46px;
+        height: 46px;
+    }
+
+    .profile-status {
+        align-self: flex-start;
+        margin-top: 4px;
+        padding: 5px 7px;
+        font-size: 9px;
+    }
+
+    .profile-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .profile-offer-row {
+        grid-template-columns: 1fr auto;
+        gap: 9px 12px;
+        padding: 15px;
+    }
+
+    .profile-offer-row time {
+        grid-column: 1 / -1;
+    }
+
+    .profile-callout {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .footer-inner {
+        width: calc(100% - 36px);
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 9px;
+        padding: 22px 0;
+    }
+}
+
+/* Respecte le réglage système qui réduit les animations. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

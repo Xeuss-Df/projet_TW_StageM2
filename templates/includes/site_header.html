@@ -1,0 +1,27 @@
+{# Barre de navigation réutilisée par le gabarit principal. #}
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="{% url 'accueil' %}" aria-label="StageMaster2, accueil">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span>StageMaster<span class="brand-accent">2</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a href="{% url 'accueil' %}">Accueil</a>
+            <a href="{% url 'liste_offres' %}">Explorer les offres</a>
+
+            {% if user.is_authenticated %}
+                {% if user.profilutilisateur.role == "partenaire" %}
+                    <a href="{% url 'ajouter_offre' %}">Déposer une offre</a>
+                {% endif %}
+                <a href="{% url 'profil' %}">Mon espace</a>
+                <a class="nav-cta nav-cta-light" href="{% url 'deconnexion' %}">
+                    Déconnexion
+                </a>
+            {% else %}
+                <a href="{% url 'connexion' %}">Connexion</a>
+                <a class="nav-cta" href="{% url 'inscription' %}">Créer un compte</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
