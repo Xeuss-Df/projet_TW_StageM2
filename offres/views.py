@@ -1,7 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db.models import Q
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 
 from .models import Offre
 from .forms import OffreForm
@@ -61,6 +61,20 @@ def liste_offres(request):
             ).values_list("source", flat=True).distinct().order_by("source"),
         },
     )
+
+
+def detail_offre(request, pk):
+    offre = get_object_or_404(
+        Offre,
+        pk=pk,
+        statut=Offre.VALIDEE,
+    )
+    return render(
+        request,
+        "offres/detail.html",
+        {"offre": offre},
+    )
+
 
 @login_required
 def ajouter_offre(request):

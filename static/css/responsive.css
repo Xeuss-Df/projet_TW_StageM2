@@ -9,7 +9,8 @@
     .listing-section,
     .profile-page,
     .partner-banner,
-    .page-hero-inner {
+    .page-hero-inner,
+    .offer-detail-container {
         width: min(100% - 36px, 720px);
     }
 
@@ -58,6 +59,17 @@
         grid-template-columns: 0.8fr 1.2fr;
         gap: 28px;
     }
+
+    .offer-detail-content {
+        grid-template-columns: minmax(0, 1.2fr) minmax(210px, 0.8fr);
+        gap: 22px;
+        padding: 26px;
+    }
+
+    .offer-detail-header {
+        padding-right: 26px;
+        padding-left: 26px;
+    }
 }
 
 /* Mobile : une seule colonne, commandes plus faciles à toucher. */
@@ -69,7 +81,8 @@
     .listing-section,
     .profile-page,
     .partner-banner,
-    .page-hero-inner {
+    .page-hero-inner,
+    .offer-detail-container {
         width: calc(100% - 36px);
     }
 
@@ -213,6 +226,30 @@
 
     .filter-submit {
         width: 100%;
+    }
+
+    .offer-detail-section {
+        padding-top: 24px;
+        padding-bottom: 54px;
+    }
+
+    .offer-detail-header {
+        padding: 22px 20px;
+    }
+
+    .offer-detail-header h1 {
+        font-size: 30px;
+        letter-spacing: -0.8px;
+    }
+
+    .offer-detail-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 24px 20px;
+    }
+
+    .offer-detail-sidebar {
+        padding: 20px;
     }
 
     .form-page,

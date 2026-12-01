@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.contrib.admin.models import CHANGE, LogEntry
 from django.contrib import messages
 from django.utils.translation import ngettext
 from .models import Offre
@@ -38,7 +39,16 @@ class OffreAdmin(admin.ModelAdmin):
 
     @admin.action(description="Valider les offres sélectionnées")
     def valider_offres_selectionnees(self, request, queryset):
-        nombre = queryset.update(statut=Offre.VALIDEE)
+        offres_en_attente = queryset.filter(statut=Offre.EN_ATTENTE)
+        offres_a_valider = list(offres_en_attente)
+        nombre = offres_en_attente.update(statut=Offre.VALIDEE)
+        if nombre:
+            LogEntry.objects.log_actions(
+                user_id=request.user.pk,
+                queryset=offres_a_valider,
+                action_flag=CHANGE,
+                change_message="Offre validée depuis l'action groupée.",
+            )
         self.message_user(
             request,
             ngettext(

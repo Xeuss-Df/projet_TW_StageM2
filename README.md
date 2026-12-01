@@ -17,6 +17,7 @@ interface HTML/CSS responsive, accessible et cohérente, soutenue par Django.
 - Inscription, connexion, profils étudiant et partenaire.
 - Espace partenaire pour suivre le statut de ses offres.
 - Interface d'administration pour rechercher, filtrer et modérer les offres.
+- Fiche détaillée pour chaque offre publiée, avec description complète et accès à la source ou au contact.
 
 Les offres externes sont ajoutées par l'administration Django avec leur source
 et leur lien d'origine. Le lien est obligatoire pour cette catégorie. Elles
@@ -39,6 +40,23 @@ python manage.py runserver
 La page d'accueil est disponible à `http://127.0.0.1:8000/`. L'administration
 Django est accessible à `/admin/` après création d'un compte administrateur
 avec `python manage.py createsuperuser`.
+
+Pour charger le lot initial de 30 annonces SFBI (snapshot du 1 décembre 2026),
+appliquer d'abord les migrations puis lancer :
+
+```bash
+python manage.py loaddata offres_sfbi_2026
+```
+
+Les annonces sont importées en attente et ne sont donc pas visibles du public
+avant validation dans l'administration. Les dates limites et les détails complets
+restent consultables sur chaque annonce source ; aucun email n'est inventé.
+
+Pour valider le lot dans l'administration, filtrez les offres sur « En attente »,
+« Offre externe » et « SFBI », sélectionnez les annonces, puis choisissez
+« Valider les offres sélectionnées ». Chaque offre conserve sa source et son lien
+d'origine. L'historique de l'administration enregistre également l'administrateur
+et la date de chaque validation groupée.
 
 ## Organisation
 

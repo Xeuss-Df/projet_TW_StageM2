@@ -81,12 +81,16 @@
         {% for offre in offres_recentes %}
             <article class="offer-card">
                 {% include "partials/provenance_offre.html" with offre=offre %}
-                <h3>{{ offre.titre }}</h3>
+                <h3>
+                    <a class="offer-title-link" href="{% url 'detail_offre' offre.pk %}">
+                        {{ offre.titre }}
+                    </a>
+                </h3>
                 <p class="offer-company">{{ offre.entreprise }}</p>
                 <p class="offer-location">
                     {{ offre.ville }}
                 </p>
-                <a class="card-link" href="{% url 'liste_offres' %}">
+                <a class="card-link" href="{% url 'detail_offre' offre.pk %}">
                     Découvrir l’offre <span aria-hidden="true">→</span>
                 </a>
             </article>

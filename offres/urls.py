@@ -10,6 +10,13 @@ urlpatterns = [
         name='liste_offres'
     ),
 
+    # Fiche détaillée d'une offre publiée
+    path(
+        '<int:pk>/',
+        views.detail_offre,
+        name='detail_offre'
+    ),
+
     # Création d'une offre
     path(
         'ajouter/',

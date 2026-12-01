@@ -30,13 +30,17 @@ class ListeOffresTests(TestCase):
         )
 
     def test_only_validated_offers_are_public(self):
+        offre = Offre.objects.get(titre="Stage génomique")
         response = self.client.get(reverse("liste_offres"))
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Stage génomique")
+        self.assertContains(
+            response,
+            reverse("detail_offre", args=[offre.pk]),
+        )
         self.assertContains(response, "Offre externe")
         self.assertContains(response, "SFBI")
-        self.assertContains(response, "https://example.com/offre")
         self.assertNotContains(response, "Offre en attente")
 
     def test_search_filters_by_keyword_and_source(self):
@@ -48,6 +52,28 @@ class ListeOffresTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Stage génomique")
         self.assertNotContains(response, "Offre en attente")
+
+    def test_published_offer_has_a_detailed_page(self):
+        offre = Offre.objects.get(titre="Stage génomique")
+
+        response = self.client.get(
+            reverse("detail_offre", args=[offre.pk])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Stage génomique")
+        self.assertContains(response, "Analyse de données génomiques")
+        self.assertContains(response, "mailto:contact@example.com")
+        self.assertContains(response, "https://example.com/offre")
+
+    def test_pending_offer_does_not_have_a_public_detail_page(self):
+        offre = Offre.objects.get(titre="Offre en attente")
+
+        response = self.client.get(
+            reverse("detail_offre", args=[offre.pk])
+        )
+
+        self.assertEqual(response.status_code, 404)
 
     def test_external_offer_requires_original_link(self):
         offre = Offre(
@@ -64,6 +90,29 @@ class ListeOffresTests(TestCase):
             offre.full_clean()
 
         self.assertIn("lien_source", error.exception.message_dict)
+
+    def test_external_offer_can_rely_on_original_link_without_contact_email(self):
+        offre = Offre(
+            titre="Stage externe",
+            entreprise="Institut E",
+            ville="Lyon",
+            description="Analyse de données",
+            origine=Offre.EXTERNE,
+            source="SFBI",
+            lien_source="https://www.sfbi.fr/emplois/offres-en-cours",
+            statut=Offre.VALIDEE,
+        )
+
+        offre.full_clean()
+        offre.save()
+
+        response = self.client.get(
+            reverse("detail_offre", args=[offre.pk])
+        )
+        self.assertContains(response, "Description de l’offre")
+        self.assertContains(response, "annonce d’origine")
+        self.assertContains(response, "https://www.sfbi.fr/emplois/offres-en-cours")
+        self.assertNotContains(response, "mailto:")
 
 
 class SoumissionOffreTests(TestCase):
@@ -91,6 +140,22 @@ class SoumissionOffreTests(TestCase):
         response = self.client.get(reverse("ajouter_offre"))
 
         self.assertEqual(response.status_code, 403)
+
+    def test_partner_submission_still_requires_contact_email(self):
+        self.client.force_login(self.partenaire)
+
+        response = self.client.post(
+            reverse("ajouter_offre"),
+            {
+                "titre": "Stage sans email",
+                "entreprise": "Laboratoire",
+                "ville": "Lille",
+                "description": "Description du stage",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(Offre.objects.filter(titre="Stage sans email").exists())
 
     def test_partner_submission_is_pending_and_owned_by_partner(self):
         self.client.force_login(self.partenaire)
@@ -177,6 +242,8 @@ class AdministrationOffresTests(TestCase):
         self.assertEqual(offre.source, "SFBI")
 
     def test_admin_can_validate_pending_offer_from_list(self):
+        from django.contrib.admin.models import CHANGE, LogEntry
+
         offre = Offre.objects.create(
             titre="Stage à valider",
             entreprise="Institut G",
@@ -187,15 +254,43 @@ class AdministrationOffresTests(TestCase):
             source="SFBI",
             lien_source="https://www.sfbi.fr/emplois/offres-en-cours",
         )
+        offre_deja_validee = Offre.objects.create(
+            titre="Stage déjà validé",
+            entreprise="Institut H",
+            ville="Lille",
+            description="Analyse bioinformatique",
+            email_contact="contact@example.com",
+            statut=Offre.VALIDEE,
+        )
 
         response = self.client.post(
             reverse("admin:offres_offre_changelist"),
             {
                 "action": "valider_offres_selectionnees",
-                "_selected_action": [offre.pk],
+                "_selected_action": [offre.pk, offre_deja_validee.pk],
             },
         )
 
         offre.refresh_from_db()
+        offre_deja_validee.refresh_from_db()
         self.assertRedirects(response, reverse("admin:offres_offre_changelist"))
         self.assertEqual(offre.statut, Offre.VALIDEE)
+        self.assertEqual(offre_deja_validee.statut, Offre.VALIDEE)
+        entree_historique = LogEntry.objects.get(
+            object_id=str(offre.pk),
+            user=self.administrateur,
+            action_flag=CHANGE,
+        )
+        self.assertEqual(entree_historique.user, self.administrateur)
+        self.assertEqual(entree_historique.action_flag, CHANGE)
+        self.assertEqual(
+            entree_historique.change_message,
+            "Offre validée depuis l'action groupée.",
+        )
+        self.assertFalse(
+            LogEntry.objects.filter(
+                object_id=str(offre_deja_validee.pk),
+                user=self.administrateur,
+                action_flag=CHANGE,
+            ).exists()
+        )

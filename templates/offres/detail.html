@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{{ offre.titre }} — Offre de stage | StageMaster2{% endblock %}
+
+{% block content %}
+<section class="offer-detail-section">
+    <div class="offer-detail-container">
+        <nav class="offer-detail-navigation" aria-label="Fil d’Ariane">
+            <a href="{% url 'liste_offres' %}">
+                <span aria-hidden="true">←</span> Retour aux offres
+            </a>
+        </nav>
+
+        <article class="offer-detail-card">
+            <header class="offer-detail-header">
+                {% include "partials/provenance_offre.html" with offre=offre %}
+                <h1>{{ offre.titre }}</h1>
+                <p class="offer-detail-company">{{ offre.entreprise }}</p>
+                <dl class="offer-detail-meta">
+                    <div>
+                        <dt>Lieu</dt>
+                        <dd>{{ offre.ville }}</dd>
+                    </div>
+                    <div>
+                        <dt>Type d’offre</dt>
+                        <dd>{{ offre.get_origine_display }}</dd>
+                    </div>
+                </dl>
+            </header>
+
+            <div class="offer-detail-content">
+                <section class="offer-detail-description" aria-labelledby="description-heading">
+                    <h2 id="description-heading">Description de l’offre</h2>
+                    {{ offre.description|linebreaks }}
+                </section>
+
+                <aside class="offer-detail-sidebar" aria-labelledby="application-heading">
+                    <h2 id="application-heading">Candidature</h2>
+                    {% if offre.email_contact %}
+                        <p>Contactez l’organisme pour en savoir plus sur cette opportunité.</p>
+                    {% else %}
+                        <p>
+                            Les modalités de candidature sont précisées dans
+                            l’annonce d’origine.
+                        </p>
+                    {% endif %}
+
+                    <div class="offer-detail-actions">
+                        {% if offre.email_contact %}
+                            <a class="button button-primary" href="mailto:{{ offre.email_contact }}">
+                                Contacter {{ offre.entreprise }}
+                            </a>
+                        {% endif %}
+                        {% if offre.lien_source %}
+                            <a
+                                class="button button-secondary"
+                                href="{{ offre.lien_source }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Consulter l’annonce d’origine
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        {% endif %}
+                    </div>
+                </aside>
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}

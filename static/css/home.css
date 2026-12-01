@@ -357,6 +357,16 @@
     line-height: 1.4;
 }
 
+.offer-title-link {
+    color: inherit;
+    text-decoration-color: #a9c8dc;
+    text-underline-offset: 4px;
+}
+
+.offer-title-link:hover {
+    color: var(--blue);
+}
+
 .offer-company {
     margin: 0;
     color: var(--blue);

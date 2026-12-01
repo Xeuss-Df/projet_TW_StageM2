@@ -1,0 +1,512 @@
+[
+  {
+    "model": "offres.offre",
+    "pk": 6,
+    "fields": {
+      "titre": "Stage Master 2 : Comprendre les réservoirs d’antibiorésistance",
+      "entreprise": "Institut Méditerranéen d'Océanologie (MIO)",
+      "ville": "Marseille",
+      "description": "Stage M2 de 6 mois. Candidature avant le 1 janvier 2027. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611300554-stage-stage-master-2-comprendre-les-reservoirs-dantibioresistance",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 7,
+    "fields": {
+      "titre": "Stage Master 2 au sein d’une plateforme technologique",
+      "entreprise": "Institut Méditerranéen d'Océanologie (MIO)",
+      "ville": "Marseille",
+      "description": "Stage M2 de 6 mois. Candidature avant le 31 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611300532-stage-stage-master-2-au-sein-dune-plateforme-technologique",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 8,
+    "fields": {
+      "titre": "Stage M2 - Mixotrophie et respiration des microalgues : une approche par modélisation métabolique",
+      "entreprise": "Ifremer Phytox",
+      "ville": "Nantes",
+      "description": "Stage M2 de 6 mois. La liste SFBI ne précise pas de date limite ; consultez l’annonce d’origine pour le descriptif complet.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611300424-stage-stage-m2-mixotrophie-et-respiration-des-microalgues-par-une-approche-par-modelisation-metabolique",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 9,
+    "fields": {
+      "titre": "Decoding intrinsically disordered proteins with artificial intelligence",
+      "entreprise": "Centre de Recherche en Biologie cellulaire de Montpellier (CRBM)",
+      "ville": "Montpellier",
+      "description": "Stage M2 de 6 mois. Candidature avant le 15 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611271245-stage-decoding-intrinsically-disordered-proteins-with-artificial-intelligence",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 10,
+    "fields": {
+      "titre": "Master 2 Student in Computational Biology related to Research in Oncology",
+      "entreprise": "Centre for Computational Biology (CBIO) – Mines Paris - PSL",
+      "ville": "Paris 06",
+      "description": "Stage M2 de 6 mois. Candidature avant le 11 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611250407-cdd-master-2-student-in-computational-biology-related-to-research-in-oncology",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 11,
+    "fields": {
+      "titre": "Stage sur la diversité génomique au sein du Complexe Clonal CC2 de Listeria monocytogenes",
+      "entreprise": "ANSES - Laboratoire de sécurité des aliments",
+      "ville": "Maisons-Alfort",
+      "description": "Stage M2 de 6 mois. Candidature avant le 15 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611250350-stage-stage-sur-la-diversite-genomique-au-sein-du-complexe-clonal-cc2-de-listeria-monocytogenes",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 12,
+    "fields": {
+      "titre": "Automatisation de l’annotation des virus géants",
+      "entreprise": "Information Génomique et Structurale - UMR7256 - PACA Bioinfo",
+      "ville": "Marseille",
+      "description": "Stage M2 de 6 mois. Candidature avant le 14 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611231247-stage-automatisation-de-lannotation-des-virus-geants",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 13,
+    "fields": {
+      "titre": "Prédiction des gènes bactériens modulateurs de l’infection phagique via une approche mixte (ML+GWAS)",
+      "entreprise": "Unité MaIAGE (Mathématiques et Informatique Appliquées du Génome à l'Environnement)",
+      "ville": "Jouy-en-Josas",
+      "description": "Stage M2 de 4 mois. La liste SFBI ne précise pas de date limite ; consultez l’annonce d’origine pour le descriptif complet.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611231014-stage-prediction-des-genes-bacteriens-modulateurs-de-linfection-phagique-via-une-approche-mixte-mlgwas",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 14,
+    "fields": {
+      "titre": "M2 internship - Benchmarking data structures for prediction in UK Biobank",
+      "entreprise": "Inserm U1018 - CESP (Centre de recherche en Épidémiologie et Santé des Populations)",
+      "ville": "Villejuif",
+      "description": "Stage M2 de 6 mois. La liste SFBI ne précise pas de date limite ; consultez l’annonce d’origine pour le descriptif complet.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611201031-stage-m2-internship-benchmarking-data-structures-for-prediction-in-uk-biobank",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 15,
+    "fields": {
+      "titre": "Comparative evaluation of the docking and dynamics of VHH-antigen complexes",
+      "entreprise": "UMR_S 1134",
+      "ville": "Paris",
+      "description": "Stage M2 de 6 mois. Candidature avant le 17 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611200249-stage-comparative-evaluation-of-the-docking-and-dynamics-of-vhh-antigen-complexes",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 16,
+    "fields": {
+      "titre": "Comparative humanization and structural modeling of camelid VHH domains for therapeutic applications",
+      "entreprise": "UMR_S 1134",
+      "ville": "Paris",
+      "description": "Stage M2 de 6 mois. Candidature avant le 16 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611200243-stage-comparative-humanization-and-structural-modeling-of-camelid-vhh-domains-for-therapeutic-applications",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 17,
+    "fields": {
+      "titre": "Computational detection of cancer-specific antigens",
+      "entreprise": "I2BC",
+      "ville": "Gif-sur-Yvette",
+      "description": "Stage M2 de 5 mois. La liste SFBI ne précise pas de date limite ; consultez l’annonce d’origine pour le descriptif complet.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611180729-stage-computational-detection-of-cancer-specific-antigens",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 18,
+    "fields": {
+      "titre": "Stage M2 - analyse de signaux Nanopore pour la détection de bases modifiées artificielles",
+      "entreprise": "Laboratoire Epigénétique et Destin Cellulaire",
+      "ville": "Paris",
+      "description": "Stage M2 de 6 mois. La liste SFBI ne précise pas de date limite ; consultez l’annonce d’origine pour le descriptif complet.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611190144-stage-stage-m2-analyse-de-signaux-nanopore-pour-la-detection-de-bases-modifiees-artificielles",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 19,
+    "fields": {
+      "titre": "Stage M2 : Transformations microbiennes du mercure dans un écosystème hydrothermal profond",
+      "entreprise": "Institut Méditerranéen d'Océanologie (MIO)",
+      "ville": "Marseille 09",
+      "description": "Stage M2 de 6 mois. Candidature avant le 11 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611190102-stage-stage-m2-transformations-microbiennes-du-mercure-dans-un-ecosysteme-hydrothermal-profond",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 20,
+    "fields": {
+      "titre": "Stage M2 ou ingénieur en bioinformatique/biostatistique",
+      "entreprise": "CR2TI UMR1064",
+      "ville": "Nantes",
+      "description": "Stage M2 de 6 mois. Candidature avant le 1 février 2027. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611100244-stage-stage-m2-ou-ingenieur-en-bioinformatiquebiostatistique",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 21,
+    "fields": {
+      "titre": "Stagiaire bio-informaticien(ne)",
+      "entreprise": "Centre de Recherche sur l'Inflammation, U1149",
+      "ville": "Clichy",
+      "description": "Stage M2 de 6 mois. La liste SFBI ne précise pas de date limite ; consultez l’annonce d’origine pour le descriptif complet.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611161115-stage-stagaire-bioinformaticienne",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 22,
+    "fields": {
+      "titre": "Détection d’anomalies dans les données de solubilité : impact de l’espace de descripteur",
+      "entreprise": "CEA Marcoule",
+      "ville": "Bagnols-sur-Cèze",
+      "description": "Stage M2 de 6 mois. Candidature avant le 20 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611090311-stage-detection-danomalies-dans-les-donnees-de-solubilite-impact-de-lespace-de-descripteur",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 23,
+    "fields": {
+      "titre": "Stage M2 statistiques, machine learning",
+      "entreprise": "Mathématique et Informatique Appliquées Paris-Saclay",
+      "ville": "Palaiseau",
+      "description": "Stage M2 de 6 mois. Candidature avant le 1 mars 2027. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611060448-stage-stage-m2-statistiques-machine-learning",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 24,
+    "fields": {
+      "titre": "Stage M2 - Développement de pipeline et interface web pour l’orthologie des lncRNA",
+      "entreprise": "GenPhySE",
+      "ville": "Castanet-Tolosan",
+      "description": "Stage M2 de 6 mois. La liste SFBI ne précise pas de date limite ; consultez l’annonce d’origine pour le descriptif complet.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611060840-stage-stage-m2-developpement-de-pipeline-interface-web-pour-lorthologie-des-lncrna",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 25,
+    "fields": {
+      "titre": "Stage M2 : Développement d’un nouvel outil de variant calling adapté aux génomes parasitaires",
+      "entreprise": "UR 7510 ESCAPE",
+      "ville": "Rouen",
+      "description": "Stage M2 de 6 mois. Candidature avant le 19 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611060837-stage-stage-m2-developpement-dun-nouvel-outil-de-variant-calling-adapte-aux-genomes-parasitaires",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 26,
+    "fields": {
+      "titre": "Stage M2R - AgentIA, base de données et machine learning",
+      "entreprise": "Institut de Chimie de Nice",
+      "ville": "Nice",
+      "description": "Stage M2 de 6 mois. Candidature avant le 14 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611050938-stage-stage-m2r-agentia-base-de-donnees-et-machine-learning",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 27,
+    "fields": {
+      "titre": "Stage M2 – Machine learning to uncover hidden mitochondrial microproteins in dark genomes",
+      "entreprise": "I2BC (Université Paris-Saclay) / CQSB (Sorbonne Université)",
+      "ville": "Gif-sur-Yvette",
+      "description": "Stage M2 de 6 mois. Candidature avant le 11 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611031015-stage-stage-m2-machine-learning-to-uncover-hidden-mitochondrial-microproteins-in-dark-genomes",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 28,
+    "fields": {
+      "titre": "Stage de 6 mois BAC+5 en bioinformatique",
+      "entreprise": "bioMérieux",
+      "ville": "Lyon 03",
+      "description": "Stage M2 de 6 mois. La liste SFBI ne précise pas de date limite ; consultez l’annonce d’origine pour le descriptif complet.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611040846-stage-stage-6-mois-bac5-bioinformatique",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 29,
+    "fields": {
+      "titre": "Inventaire de régions de réarrangements dans le génome pour la recherche de variants",
+      "entreprise": "CNRGH / CEA",
+      "ville": "Évry-Courcouronnes",
+      "description": "Stage M2 de 6 mois. Candidature avant le 31 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611040225-stage-inventaire-de-regions-de-rearrangements-dans-le-genome-pour-la-recherche-de-variants",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 30,
+    "fields": {
+      "titre": "Stage de Master : assemblage et annotation de génomes d’oléastres",
+      "entreprise": "DIADE - Diversité, adaptation, développement des plantes",
+      "ville": "Montpellier",
+      "description": "Stage M2 de 5 mois. Candidature avant le 8 janvier 2027. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611040352-stage-stage-de-master-assemblage-et-annotation-de-genomes-doleastres",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 31,
+    "fields": {
+      "titre": "Stage M2 en diversité génomique structurale de Toxoplasma gondii (long reads Nanopore)",
+      "entreprise": "EpiMaCT",
+      "ville": "Limoges",
+      "description": "Stage M2 de 6 mois. Candidature avant le 18 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202611021039-stage-stage-m2-diversite-genomique-structurale-de-toxoplasma-gondii-long-reads-nanopore",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 32,
+    "fields": {
+      "titre": "Internship Machine Learning for Cell Dynamics",
+      "entreprise": "LPHI, Université de Montpellier, CNRS, INSERM",
+      "ville": "Montpellier",
+      "description": "Stage M2 de 6 mois. La liste SFBI ne précise pas de date limite ; consultez l’annonce d’origine pour le descriptif complet.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202610300113-stage-internship-machine-learning-for-cell-dynamics",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 33,
+    "fields": {
+      "titre": "Stage de recherche",
+      "entreprise": "Biologie Intégrée du Globule Rouge et de l'Érythropoïèse",
+      "ville": "Paris",
+      "description": "Stage M2 de 6 mois. Candidature avant le 1 mars 2027. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202610301223-stage-stage-de-recherche",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 34,
+    "fields": {
+      "titre": "Stage M2 en biologie cellulaire et analyse de données transcriptomiques",
+      "entreprise": "EVDG",
+      "ville": "Paris 05",
+      "description": "Stage M2 de 6 mois. Candidature avant le 1 février 2027. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202610290329-cdd-stage-m2-en-biologie-cellulaire-analyse-de-donnees-transcriptomique",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  },
+  {
+    "model": "offres.offre",
+    "pk": 35,
+    "fields": {
+      "titre": "Stage M2 - Deep Learning for mapping the structural space of microproteins",
+      "entreprise": "I2BC (Paris-Saclay - CNRS - CEA)",
+      "ville": "Gif-sur-Yvette",
+      "description": "Stage M2 de 6 mois. Candidature avant le 31 décembre 2026. Consultez la source SFBI pour le sujet complet et les modalités.",
+      "email_contact": "",
+      "source": "SFBI",
+      "lien_source": "https://www.sfbi.fr/emplois/offre/202610140942-stage-stage-m2-deep-learning-for-mapping-the-structural-space-of-microproteins",
+      "statut": "en_attente",
+      "date_publication": "2026-12-01T14:00:00Z",
+      "auteur": null,
+      "origine": "externe"
+    }
+  }
+]

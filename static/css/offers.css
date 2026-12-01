@@ -143,3 +143,127 @@
 .listing-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+
+/* Fiche d'une offre publiée, ouverte depuis l'accueil ou le catalogue. */
+.offer-detail-section {
+    padding: 32px 0 76px;
+}
+
+.offer-detail-container {
+    width: min(980px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.offer-detail-navigation {
+    margin-bottom: 18px;
+}
+
+.offer-detail-navigation a {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.offer-detail-navigation a:hover {
+    color: var(--blue-dark);
+}
+
+.offer-detail-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: 0 8px 25px rgba(16, 42, 67, 0.04);
+}
+
+.offer-detail-header {
+    padding: 30px 34px 26px;
+    border-bottom: 1px solid var(--line);
+}
+
+.offer-detail-header h1 {
+    margin: 14px 0 5px;
+    font-size: clamp(29px, 4vw, 40px);
+    font-weight: 720;
+    letter-spacing: -1.2px;
+    line-height: 1.2;
+}
+
+.offer-detail-company {
+    margin: 0;
+    color: var(--blue);
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.offer-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 36px;
+    margin: 23px 0 0;
+}
+
+.offer-detail-meta dt {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.offer-detail-meta dd {
+    margin: 3px 0 0;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.offer-detail-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.8fr);
+    align-items: start;
+    gap: 32px;
+    padding: 32px 34px;
+}
+
+.offer-detail-description h2,
+.offer-detail-sidebar h2 {
+    margin: 0 0 15px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.offer-detail-description p {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.offer-detail-description p:last-child {
+    margin-bottom: 0;
+}
+
+.offer-detail-sidebar {
+    padding: 23px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+}
+
+.offer-detail-sidebar p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.offer-detail-actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.offer-detail-actions .button {
+    width: 100%;
+}

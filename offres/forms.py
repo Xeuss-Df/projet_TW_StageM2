@@ -7,6 +7,10 @@ from .models import Offre
 
 
 class OffreForm(forms.ModelForm):
+    email_contact = forms.EmailField(
+        required=True,
+        label="Email de contact",
+    )
 
     class Meta:
 

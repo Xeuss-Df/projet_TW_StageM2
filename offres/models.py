@@ -47,7 +47,7 @@ class Offre(models.Model):
 
     description = models.TextField()
 
-    email_contact = models.EmailField()
+    email_contact = models.EmailField(blank=True)
 
     source = models.CharField(
         max_length=100,
